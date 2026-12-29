@@ -1,146 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-
-  <title>mgt's site</title>
+  <meta name="color-scheme" content="light dark">
+  <title>mgt</title>
+  <meta name="description" content="mgt 的个人主页">
   <meta property="og:url" content="https://mgt.moe">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="mgt.moe">
-  <!-- <meta property="og:image" content="https://mgt.moe/favicon.ico">
-  <meta property="og:image:alt" content="A description of what is in the image (not a caption)"> -->
-  <meta property="og:description" content="mgt's website">
+  <meta property="og:title" content="mgt">
+  <meta property="og:description" content="mgt 的个人主页">
   <meta property="og:site_name" content="mgt.moe">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="article:author" content="mgt">
-  <meta name="Description" content="mgt's personal site">
+  <link rel="icon" href="favicon.ico">
   <style>
-    #site_name {
-      display: inline;
-      padding-top: 20px;
-      position: relative;
-      font-weight: 900;
-      font-size: 10vw;
-      user-select: none;
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #282828;
+      --muted: #6d6a64;
+      --line: #e8e4dd;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+        "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
     }
 
-    #banner {
-      text-align: center;
-      min-height: calc(100vh - 20px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    #details {
-      line-height: 24px;
-      font-size: 16px;
-      font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #6818aa, #0d67bb);
-      -webkit-text-fill-color: transparent;
-      -webkit-background-clip: text;
-    }
-
-    .sptext-1 {
-      color: #DB4D6D;
-    }
-
-    .sptext-2 {
-      color: #268785;
-    }
-
-    .sptext-3 {
-      color: #3A8FB7;
-    }
-
-    @media (max-width: 600px) {
-      .hide-below-600 {
-        display: none;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --fg: #e9e6df;
+        --muted: #a6a299;
+        --line: #302e2a;
       }
     }
 
-    .pub-key {
-      color: #985F2A;
+    * {
+      box-sizing: border-box;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 72px 28px 56px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 64px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 44px;
+      font-size: clamp(2.5rem, 6vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h2 {
+      margin: 40px 0 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    section:first-child h2 {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0 0 1.15em;
+    }
+
+    .bio p {
+      max-width: 62ch;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--line);
+      text-underline-offset: 0.18em;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--muted);
+      text-decoration-color: currentColor;
+    }
+
+    .links,
+    .posts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+    }
+
+    .links li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .links li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      background: var(--muted);
+      transform: translateY(-2px);
+      opacity: 0.75;
+    }
+
+    .posts li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 5px 0;
+    }
+
+    .posts time {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .portrait {
+      position: sticky;
+      top: 48px;
+      margin: 0;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 780px) {
+      main {
+        padding-top: 40px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      h1 {
+        margin-bottom: 28px;
+      }
+
+      .portrait {
+        position: static;
+        width: min(100%, 320px);
+      }
+
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .posts li {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <div style="max-width: 85vw; margin: 0 auto;">
-    <div id="banner">
-      <h1>
-        <a href="https://mgt.moe" id="site_name" class="gradient-text">
-          mgt.moe
-        </a>
-      </h1>
-      <div id="details">
-        <p>
-          Arch Linux <span class="sptext-2">~~></span> KDE <span class="sptext-2">/</span> VSCode <span
-            class="sptext-2">/</span> NeoVim <span class="sptext-2">/</span> fish
-        </p>
-        <p>
-          CS<span class="sptext-3">@</span>HUST <span class="sptext-2">/</span> <span class="sptext-3">@</span>OI-Wiki
-          <span class="sptext-2">/</span>
-          Lab<span class="sptext-3">@</span>UniqueStudio
-        </p>
+  <main>
+    <h1><a href="https://mgt.moe">mgt</a></h1>
+
+    <div class="layout">
+      <div>
+        <section aria-labelledby="bio-heading">
+          <h2 id="bio-heading">Bio</h2>
+          <div class="bio">
+            <p>我是 mgt，CS @ HUST，混迹于 OI-Wiki 和 UniqueStudio。对算法、图形学、系统编程和很多奇奇怪怪的东西感兴趣。</p>
+            <p>这里是我的个人主页，也是各个站点和项目的入口。</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="links-heading">
+          <h2 id="links-heading">站点</h2>
+          <ul class="links">
+            <li><a href="https://blog.mgt.moe/">博客</a></li>
+            <li><a href="https://gallery.mgt.moe/">相册</a></li>
+            <li><a href="https://pb.mgt.moe/">粘贴板</a></li>
+            <li><a href="https://dpc.mgt.moe/">DPC</a></li>
+            <li><a href="https://github.com/Enter-tainer">GitHub</a></li>
+            <li><a href="https://oi-wiki.org/">OI-Wiki</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="writing-heading">
+          <h2 id="writing-heading">最近写的东西</h2>
+          <ul class="posts">
+            <li>
+              <a href="https://blog.mgt.moe/posts/agent-travel/">Agent 规划旅游的工作流</a>
+              <time datetime="2026-12-29">2026-12-29</time>
+            </li>
+            <li>
+              <a href="https://blog.mgt.moe/posts/ultrahdr/">2025 年的 HDR/Live Photo 指南</a>
+              <time datetime="2025-12-09">2025-12-09</time>
+            </li>
+            <li>
+              <a href="https://blog.mgt.moe/posts/typst-in-2023/">我与 typst 的 2023</a>
+              <time datetime="2024-01-07">2024-01-07</time>
+            </li>
+          </ul>
+        </section>
+
+        <footer>© 2026 mgt</footer>
       </div>
 
+      <aside aria-label="头像">
+        <figure class="portrait">
+          <img src="avatar.webp" alt="mgt 的头像" width="694" height="691">
+        </figure>
+      </aside>
     </div>
-  </div>
+  </main>
 </body>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tonsky/FiraCode@5/distr/fira_code.css" media="print"
-  onload="this.media='all'">
-<style>
-  body {
-    font-family: 'Fira Code', monospace;
-    font-feature-settings: "ss07";
-    background: #eeeeee;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      background: #131313;
-      color: #cccccc;
-    }
-  }
-
-  @supports (font-variation-settings: normal) {
-    code {
-      font-family: 'Fira Code VF', monospace;
-    }
-  }
-
-</style>
-<script>
-  function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-  const prefixes = ["blog", "gallery", "pb", "dpc"]
-  const base = "mgt.moe"
-  const text = document.getElementById("site_name")
-  let prefixPtr = 0
-  async function setText(str) {
-    text.href = `https://${str}.${base}`
-    for (let i = 0; i < str.length; ++i) {
-      const link = str.slice(0, i + 1) + "." + base
-      text.innerText = link
-      await sleep(Math.random() * 400)
-    }
-  }
-  setInterval(async () => {
-    text.innerText = base
-    text.href = `https://${base}`
-    setText(prefixes[prefixPtr])
-    prefixPtr++
-    prefixPtr %= prefixes.length
-  }, 6000)
-</script>
 
 </html>
